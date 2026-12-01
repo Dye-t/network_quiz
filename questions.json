@@ -1,0 +1,1183 @@
+[
+  {
+    "id": 1, "type": "single", "category": "ネットワーク基礎",
+    "question_en": "What does a NIC (Network Interface Card) do?",
+    "question_ja": "NIC（ネットワークインタフェースカード）は何をしますか？",
+    "options": [
+      {"key": "A", "en": "Encrypts all transmitted data by default", "ja": "送信データをすべて既定で暗号化する"},
+      {"key": "B", "en": "Acts as a router between networks", "ja": "ネットワーク間のルータとして動作する"},
+      {"key": "C", "en": "Provides a physical connection between a computer and the network", "ja": "コンピュータとネットワークを物理的に接続する"},
+      {"key": "D", "en": "Stores data packets permanently", "ja": "データパケットを永続的に保存する"}
+    ],
+    "answer": "C",
+    "explanation_ja": "NICはコンピュータをネットワーク（ケーブルや無線）に物理的につなぐ装置で、MACアドレスを持ち物理層・データリンク層の処理を担います。暗号化やルーティングはNICの基本機能ではなく、パケットを永続保存することもありません。",
+    "note_ja": ""
+  },
+  {
+    "id": 2, "type": "single", "category": "ネットワーク基礎",
+    "question_en": "Which of the following is listed in the document as an example of a function performed by the presentation layer that exists in the OSI reference model but not in the TCP/IP model?",
+    "question_ja": "OSI参照モデルには存在するがTCP/IPモデルには存在しないプレゼンテーション層が行う機能の例として、資料に挙げられているものはどれですか？",
+    "options": [
+      {"key": "A", "en": "Flow control", "ja": "フロー制御"},
+      {"key": "B", "en": "Encryption", "ja": "暗号化"},
+      {"key": "C", "en": "Error detection", "ja": "誤り検出"},
+      {"key": "D", "en": "Routing", "ja": "ルーティング"}
+    ],
+    "answer": "B",
+    "explanation_ja": "プレゼンテーション層（第6層）はデータの表現形式を扱い、文字コード変換・圧縮・暗号化が代表例です。フロー制御はトランスポート層、誤り検出はデータリンク層／トランスポート層、ルーティングはネットワーク層の機能です。覚え方：プレゼン層＝「見せ方」＝変換・圧縮・暗号化。",
+    "note_ja": "問題文の「the document」は授業資料を指します。"
+  },
+  {
+    "id": 3, "type": "single", "category": "ネットワーク基礎",
+    "question_en": "TDM Slot Duration\nA TDM frame = 1 ms, shared by 4 users.\nWhat is each user’s time slot?",
+    "question_ja": "TDMのスロット長：TDMフレームは1 msで、4ユーザで共有されます。各ユーザのタイムスロットはいくらですか？",
+    "options": [
+      {"key": "A", "en": "0.05 ms", "ja": ""},
+      {"key": "B", "en": "0.10 ms", "ja": ""},
+      {"key": "C", "en": "0.15 ms", "ja": ""},
+      {"key": "D", "en": "0.20 ms", "ja": ""},
+      {"key": "E", "en": "0.25 ms", "ja": ""}
+    ],
+    "answer": "E",
+    "explanation_ja": "TDM（時分割多重）では1フレームを利用者数で等分します。公式：スロット長 = フレーム長 ÷ ユーザ数。代入：1 ms ÷ 4 = 0.25 ms。結果：0.25 ms（E）。",
+    "note_ja": ""
+  },
+  {
+    "id": 4, "type": "single", "category": "遅延・効率の計算",
+    "question_en": "A satellite communication link has a one-way distance of 36,000 km.\nThe propagation speed is 3 × 10^8 m/s and the bandwidth is 10 Mbps.\nFor a frame size of 1 KB, what is the Stop-and-Wait efficiency?",
+    "question_ja": "衛星通信リンクの片道距離は36,000 kmです。伝搬速度は3 × 10^8 m/s、帯域幅は10 Mbpsです。フレームサイズが1 KBのとき、Stop-and-Waitの効率はいくらですか？",
+    "options": [
+      {"key": "A", "en": "0.028%", "ja": ""},
+      {"key": "B", "en": "0.28%", "ja": ""},
+      {"key": "C", "en": "2.8%", "ja": ""},
+      {"key": "D", "en": "28%", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "公式：η = Tt ÷ (Tt + 2Tp)、Tt = L/R、Tp = d/s。\n伝送遅延 Tt = 8,000 bit ÷ 10,000,000 bps = 0.8 ms（1 KB = 1000 B の場合。1024 B なら 8,192 bit ÷ 10^7 = 0.8192 ms）。\n伝搬遅延 Tp = 36,000,000 m ÷ 3×10^8 m/s = 0.12 s = 120 ms。\nη = 0.8 ÷ (0.8 + 2×120) = 0.8 ÷ 240.8 ≒ 0.00332 = 約0.33%（1024 Bなら 0.8192 ÷ 240.8192 ≒ 0.34%）。\n選択肢のうち最も近いのは 0.28%（B）です。桁（0.0x% / 0.x% / x%）で判断すればBしかありません。",
+    "note_ja": "正しく計算すると約0.33%（1 KB=1024 Bなら約0.34%）で、ぴったり一致する選択肢がありません。最も近いBを正解としています。"
+  },
+  {
+    "id": 5, "type": "single", "category": "遅延・効率の計算",
+    "question_en": "If a link has 1.5 Mbps bandwidth, RTT = 45 ms, and packet size = 1 KB, what is the Stop-and-Wait efficiency?",
+    "question_ja": "帯域幅1.5 Mbps、RTT = 45 ms、パケットサイズ = 1 KBのリンクで、Stop-and-Waitの効率はいくらですか？",
+    "options": [
+      {"key": "A", "en": "5.4 %", "ja": ""},
+      {"key": "B", "en": "20.16 %", "ja": ""},
+      {"key": "C", "en": "1.08%", "ja": ""},
+      {"key": "D", "en": "10.8%", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "公式：η = Tt ÷ (Tt + RTT)、Tt = L/R（RTT = 2Tp なのでそのまま足す）。\nTt = 1 KB = 1024 B × 8 = 8,192 bit ÷ 1,500,000 bps ≒ 5.461 ms。\nη = 5.461 ÷ (5.461 + 45) = 5.461 ÷ 50.461 ≒ 0.1082 = 10.8%（D）。\n（1 KB = 1000 Bとすると Tt = 5.333 ms、η ≒ 10.6% で、やはりDが最も近い。）RTTに2を掛けないよう注意：2×45で計算すると約5.7%になりAと誤答しやすいです。",
+    "note_ja": ""
+  },
+  {
+    "id": 6, "type": "single", "category": "遅延・効率の計算",
+    "question_en": "At time t = 0, 12 identical packets, each 2 KiB in size, are ready to be sent over a single 10 Mbps link. The destination is 300 km away, and the propagation speed is 200,000,000 m/s. There are no processing delays; the packets are sent in a store-and-forward fashion, one after the other.\nHow long does it take from time t = 0 until the last bit of the last packet arrives at its destination?\n\n・Number of Packets (N): 12\n・Packet Size (L): 2 KiB (2 × 1024 = 2048 Bytes)\n・Bandwidth (R): 10 Mbps (10,000,000 bits per second)\n・Distance (d): 300 km (300,000 meters)\n・Propagation Speed (s): 200,000,000 m/s\n・Processing Delay: 0\n\n• Transmission Delay for one packet (Tt): Tt = L / R\n• Propagation Delay (Tp): Tp = d / s\n• Total End-to-End Delay: Total Delay = (N × Tt) + Tp",
+    "question_ja": "時刻 t = 0 に、各2 KiBの同一パケット12個を1本の10 Mbpsリンクで送ろうとしています。宛先は300 km先で、伝搬速度は200,000,000 m/sです。処理遅延はなく、パケットはストア・アンド・フォワード方式で順番に送られます。t = 0 から最後のパケットの最後のビットが宛先に届くまで、どれだけかかりますか？（N=12、L=2048 B、R=10 Mbps、d=300 km、s=2×10^8 m/s、処理遅延0。Tt=L/R、Tp=d/s、全体遅延=(N×Tt)+Tp）",
+    "options": [
+      {"key": "A", "en": "23.00 ms", "ja": ""},
+      {"key": "B", "en": "20.16 ms", "ja": ""},
+      {"key": "C", "en": "18.66 ms", "ja": ""},
+      {"key": "D", "en": "21.16 ms", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "公式：全体遅延 = N × Tt + Tp。\nTt = L/R = 2048 B × 8 = 16,384 bit ÷ 10,000,000 bps = 1.6384 ms。\nN × Tt = 12 × 1.6384 = 19.6608 ms。\nTp = d/s = 300,000 m ÷ 200,000,000 m/s = 1.5 ms。\n合計 = 19.6608 + 1.5 = 21.1608 ≒ 21.16 ms（D）。\nパケットは次々に送り出され、伝搬遅延は最後のパケットの分だけ1回足せばよい点がポイントです。",
+    "note_ja": ""
+  },
+  {
+    "id": 7, "type": "single", "category": "遅延・効率の計算",
+    "question_en": "A communication link transmits data using a stop-and-wait protocol. Calculate the efficiency (η) of this communication link under the following conditions:\n\n・Bandwidth (R): 5 Mbps (5,000,000 bits per second)\n・Propagation Speed (s): 200,000,000 m/s\n・Distance (d): 1000 km (1,000,000 meters)\n・Frame Size (L): 10 KB (10,000 Bytes)\n・Protocol: Stop-and-Wait",
+    "question_ja": "ある通信リンクはStop-and-Waitプロトコルでデータを送信します。次の条件でこのリンクの効率（η）を計算してください。（R = 5 Mbps、s = 2×10^8 m/s、d = 1000 km、L = 10 KB = 10,000 B、Stop-and-Wait）",
+    "options": [
+      {"key": "A", "en": "0.62", "ja": ""},
+      {"key": "B", "en": "0.52", "ja": ""},
+      {"key": "C", "en": "0.82", "ja": ""},
+      {"key": "D", "en": "0.92", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "公式：η = Tt ÷ (Tt + 2Tp)。\nTt = L/R = 10,000 B × 8 = 80,000 bit ÷ 5,000,000 bps = 0.016 s = 16 ms。\nTp = d/s = 1,000,000 m ÷ 200,000,000 m/s = 0.005 s = 5 ms。\nη = 16 ÷ (16 + 2×5) = 16 ÷ 26 ≒ 0.615 ≒ 0.62（A）。\n2Tpではなく Tp だけで割ると 16/21 ≒ 0.76 となり誤答しやすいので注意。",
+    "note_ja": ""
+  },
+  {
+    "id": 8, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "What does the status code \"500\" in an HTTP response message from a web server indicate?",
+    "question_ja": "WebサーバからのHTTP応答メッセージのステータスコード「500」は何を示しますか？",
+    "options": [
+      {"key": "A", "en": "The requested resource has permanently moved.", "ja": "要求したリソースは恒久的に移動した。"},
+      {"key": "B", "en": "An internal server error occurred and the request could not be fulfilled.", "ja": "サーバ内部エラーが発生し、要求を処理できなかった。"},
+      {"key": "C", "en": "The request was successful and the requested object was included in the response.", "ja": "要求は成功し、要求したオブジェクトが応答に含まれている。"},
+      {"key": "D", "en": "The requested document was not found on the server.", "ja": "要求した文書がサーバ上に見つからなかった。"}
+    ],
+    "answer": "B",
+    "explanation_ja": "500は Internal Server Error（サーバ側のエラー）です。Aは301 Moved Permanently、Cは200 OK、Dは404 Not Found。覚え方：2xx成功、3xxリダイレクト、4xxクライアントのせい、5xxサーバのせい。",
+    "note_ja": ""
+  },
+  {
+    "id": 9, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "In client-server architecture, which statement is TRUE?",
+    "question_ja": "クライアント・サーバ型アーキテクチャについて、正しい記述はどれですか？",
+    "options": [
+      {"key": "A", "en": "Servers may be intermittently connected.", "ja": "サーバは断続的に接続されていてもよい。"},
+      {"key": "B", "en": "Servers are always-on and have fixed IP addresses.", "ja": "サーバは常時稼働しており、固定IPアドレスを持つ。"},
+      {"key": "C", "en": "Clients communicate directly with each other.", "ja": "クライアント同士が直接通信する。"},
+      {"key": "D", "en": "Clients always have permanent IP addresses.", "ja": "クライアントは常に恒久的なIPアドレスを持つ。"}
+    ],
+    "answer": "B",
+    "explanation_ja": "クライアント・サーバ型では、サーバは常時稼働（always-on）で固定IPアドレスを持ち、クライアントはサーバとだけ通信します。断続的な接続・動的IP・クライアント同士の直接通信はクライアントやP2P型の特徴です。",
+    "note_ja": ""
+  },
+  {
+    "id": 10, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "Which socket type corresponds to TCP?",
+    "question_ja": "TCPに対応するソケットタイプはどれですか？",
+    "options": [
+      {"key": "A", "en": "SOCK_DGRAM", "ja": ""},
+      {"key": "B", "en": "SOCK_RAW", "ja": ""},
+      {"key": "C", "en": "SOCK_SEQPACKET", "ja": ""},
+      {"key": "D", "en": "SOCK_STREAM", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "TCPはバイトストリーム型なので SOCK_STREAM です。SOCK_DGRAM（データグラム）はUDP、SOCK_RAWはIP層を直接扱うRawソケットです。覚え方：STREAM＝TCP（流れ）、DGRAM＝UDP（小包）。",
+    "note_ja": ""
+  },
+  {
+    "id": 11, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "In Python, which statement creates a TCP socket?",
+    "question_ja": "Pythonで、TCPソケットを作成する文はどれですか？",
+    "options": [
+      {"key": "A", "en": "socket(AF_UNIX, SOCK_STREAM)", "ja": ""},
+      {"key": "B", "en": "socket(AF_INET, SOCK_STREAM)", "ja": ""},
+      {"key": "C", "en": "socket(AF_INET, SOCK_DGRAM)", "ja": ""},
+      {"key": "D", "en": "socket(AF_INET6, SOCK_RAW)", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "TCP/IPv4ソケットは AF_INET（IPv4）＋ SOCK_STREAM（TCP）です。AはUNIXドメインソケット（同一マシン内通信）、CはUDPソケット、DはIPv6のRawソケットです。",
+    "note_ja": "AF_INET6 と SOCK_STREAM の組み合わせもTCPですが（IPv6）、選択肢にはないので B が答えです。"
+  },
+  {
+    "id": 12, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "Which of the following C structures defines an IPv4 address?",
+    "question_ja": "次のC言語の構造体のうち、IPv4アドレスを定義するものはどれですか？",
+    "options": [
+      {"key": "A", "en": "sockaddr_ll", "ja": ""},
+      {"key": "B", "en": "sockaddr_un", "ja": ""},
+      {"key": "C", "en": "sockaddr_in", "ja": ""},
+      {"key": "D", "en": "sockaddr_6", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "IPv4用は sockaddr_in（in = Internet）です。sockaddr_ll はリンク層（Linuxのパケットソケット）、sockaddr_un はUNIXドメイン用です。IPv6用は sockaddr_in6 で、「sockaddr_6」という構造体はありません。",
+    "note_ja": ""
+  },
+  {
+    "id": 13, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "Which command retrieves a file from an FTP server?",
+    "question_ja": "FTPサーバからファイルを取得するコマンドはどれですか？",
+    "options": [
+      {"key": "A", "en": "RETR", "ja": ""},
+      {"key": "B", "en": "STOR", "ja": ""},
+      {"key": "C", "en": "LIST", "ja": ""},
+      {"key": "D", "en": "PASS", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "RETR（retrieve）がファイル取得（ダウンロード）です。STOR（store）はアップロード、LISTはファイル一覧、PASSはパスワード送信です。",
+    "note_ja": ""
+  },
+  {
+    "id": 14, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "Which protocol secures FTP using SSH?",
+    "question_ja": "SSHを使ってFTPを安全にするプロトコルはどれですか？",
+    "options": [
+      {"key": "A", "en": "SFTP", "ja": ""},
+      {"key": "B", "en": "SMTP", "ja": ""},
+      {"key": "C", "en": "FTPS", "ja": ""},
+      {"key": "D", "en": "HTTPS", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "SFTP（SSH File Transfer Protocol）はSSH上でファイル転送を行います。FTPSはFTPをSSL/TLSで保護したもので、SSHではありません（紛らわしいので注意）。SMTPはメール送信、HTTPSはTLS上のHTTPです。覚え方：S が先頭＝SSH、S が末尾＝SSL/TLS。",
+    "note_ja": ""
+  },
+  {
+    "id": 15, "type": "single", "category": "UDP・チェックサム",
+    "question_en": "What happens if the computed checksum ≠ checksum field?",
+    "question_ja": "計算したチェックサムがチェックサムフィールドの値と一致しない場合、どうなりますか？",
+    "options": [
+      {"key": "A", "en": "Error detected", "ja": "誤りが検出される"},
+      {"key": "B", "en": "Ignored by sender", "ja": "送信側が無視する"},
+      {"key": "C", "en": "It is retransmitted", "ja": "再送される"},
+      {"key": "D", "en": "The segment is correct", "ja": "セグメントは正しい"}
+    ],
+    "answer": "A",
+    "explanation_ja": "受信側で計算したチェックサムが一致しなければ「誤りが検出された」ことになります。チェックサム自体は検出しかしないので、再送（C）は別の仕組み（TCPのタイムアウトなど）が担当します。UDPでは誤りのあるセグメントは破棄されるだけです。",
+    "note_ja": ""
+  },
+  {
+    "id": 16, "type": "single", "category": "アプリケーション層・ソケット",
+    "question_en": "In TCP, port 80 usually refers to:",
+    "question_ja": "TCPで、ポート80は通常何を指しますか？",
+    "options": [
+      {"key": "A", "en": "SMTP", "ja": ""},
+      {"key": "B", "en": "FTP", "ja": ""},
+      {"key": "C", "en": "HTTP", "ja": ""},
+      {"key": "D", "en": "DNS", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "ポート80はHTTPです。主要ポート：FTP 20/21、SSH 22、SMTP 25、DNS 53、HTTP 80、HTTPS 443。覚え方：「ハチマル（80）でホームページ」、HTTPSは「443（よしよしさん）」。",
+    "note_ja": ""
+  },
+  {
+    "id": 17, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "Which is not provided by transport-layer protocols?",
+    "question_ja": "トランスポート層プロトコルが提供しないものはどれですか？",
+    "options": [
+      {"key": "A", "en": "Congestion", "ja": "輻輳（制御）"},
+      {"key": "B", "en": "Delay guarantee", "ja": "遅延保証"},
+      {"key": "C", "en": "Reliable delivery", "ja": "信頼性のある配送"},
+      {"key": "D", "en": "Flow control", "ja": "フロー制御"}
+    ],
+    "answer": "B",
+    "explanation_ja": "インターネットのトランスポート層（TCP/UDP）は遅延や帯域の保証はしません（ベストエフォートのIPの上で動くため）。TCPは信頼性のある配送・フロー制御・輻輳制御を提供します。",
+    "note_ja": "選択肢Aの「Congestion」は「Congestion control（輻輳制御）」の意味と解釈しています。"
+  },
+  {
+    "id": 18, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "Error, loss, duplication, and out-of-order are:",
+    "question_ja": "誤り・損失・重複・順序の入れ替わりは何ですか？",
+    "options": [
+      {"key": "A", "en": "Congestion issues", "ja": "輻輳の問題"},
+      {"key": "B", "en": "Link delays", "ja": "リンク遅延"},
+      {"key": "C", "en": "Application errors", "ja": "アプリケーションのエラー"},
+      {"key": "D", "en": "Reliable-transfer problems", "ja": "信頼性のある転送で解決すべき問題"}
+    ],
+    "answer": "D",
+    "explanation_ja": "ビット誤り・パケット損失・重複・順序の乱れは、信頼性のあるデータ転送（rdt）が解決すべき4つの問題です。チェックサム・ACK・タイマ・シーケンス番号で対処します。",
+    "note_ja": ""
+  },
+  {
+    "id": 19, "type": "single", "category": "UDP・チェックサム",
+    "question_en": "Why does TCP have its own checksum even though the IP header has one?",
+    "question_ja": "IPヘッダにもチェックサムがあるのに、なぜTCPは独自のチェックサムを持つのですか？",
+    "options": [
+      {"key": "A", "en": "IP checksum covers payload too", "ja": "IPチェックサムはペイロードも対象にするから"},
+      {"key": "B", "en": "IP checksum covers only the header", "ja": "IPチェックサムはヘッダだけを対象にするから"},
+      {"key": "C", "en": "IP checksum uses CRC instead", "ja": "IPチェックサムは代わりにCRCを使うから"},
+      {"key": "D", "en": "IP checksum is optional", "ja": "IPチェックサムは任意だから"}
+    ],
+    "answer": "B",
+    "explanation_ja": "IPv4のヘッダチェックサムはIPヘッダだけを検査し、データ部分は検査しません。そのためTCP（とUDP）はヘッダ＋データ（＋擬似ヘッダ）を対象とする独自のチェックサムを持ちます。IPv4のヘッダチェックサムは必須で、CRCでもありません。",
+    "note_ja": ""
+  },
+  {
+    "id": 20, "type": "single", "category": "UDP・チェックサム",
+    "question_en": "If the sum of all 16-bit words (including checksum) equals 0xFFFF, what does it imply?",
+    "question_ja": "（チェックサムを含む）すべての16ビットワードの和が0xFFFFになった場合、何を意味しますか？",
+    "options": [
+      {"key": "A", "en": "Data error detected", "ja": "データの誤りが検出された"},
+      {"key": "B", "en": "Data is correct", "ja": "データは正しい"},
+      {"key": "C", "en": "Overflow occurred", "ja": "オーバーフローが発生した"},
+      {"key": "D", "en": "Checksum must be recalculated", "ja": "チェックサムを再計算する必要がある"}
+    ],
+    "answer": "B",
+    "explanation_ja": "チェックサムは「データの1の補数和」の補数なので、データ＋チェックサムを1の補数和で足すと全ビット1（0xFFFF）になります。0xFFFFなら誤りは検出されず「正しい」と判断します。どこかに0があれば誤りです。",
+    "note_ja": "厳密には「誤りが検出されなかった」であり、誤りが絶対にないとは限りません（例：2ビットが打ち消し合う誤り）。"
+  },
+  {
+    "id": 21, "type": "single", "category": "UDP・チェックサム",
+    "question_en": "Given words: 0x8000, 0x8000, 0x8000.\nCompute the Internet checksum.",
+    "question_ja": "ワード 0x8000, 0x8000, 0x8000 が与えられています。インターネットチェックサムを計算してください。",
+    "options": [
+      {"key": "A", "en": "0x7FFE", "ja": ""},
+      {"key": "B", "en": "0x0000", "ja": ""},
+      {"key": "C", "en": "0xFFFF", "ja": ""},
+      {"key": "D", "en": "0x8001", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "公式：チェックサム = ~(1の補数和)。1の補数和では桁あふれ（17ビット目）を下位に足し戻します（end-around carry）。\n① 0x8000 + 0x8000 = 0x10000 → 桁あふれ1を足し戻し：0x0000 + 1 = 0x0001。\n② 0x0001 + 0x8000 = 0x8001。\n③ ビット反転：~0x8001 = 0x7FFE（A）。\nD（0x8001）は反転前の和なので間違えないように。",
+    "note_ja": ""
+  },
+  {
+    "id": 22, "type": "single", "category": "UDP・チェックサム",
+    "question_en": "What is the size of the UDP header?",
+    "question_ja": "UDPヘッダのサイズはいくつですか？",
+    "options": [
+      {"key": "A", "en": "32 bytes", "ja": ""},
+      {"key": "B", "en": "8 bytes", "ja": ""},
+      {"key": "C", "en": "20 bytes", "ja": ""},
+      {"key": "D", "en": "16 bytes", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "UDPヘッダは 送信元ポート・宛先ポート・長さ・チェックサム の4フィールド×2バイト＝8バイトです。20バイトはTCPヘッダ（およびIPv4ヘッダ）の最小サイズ。覚え方：UDP 8、TCP 20、IPv4 20、IPv6 40。",
+    "note_ja": ""
+  },
+  {
+    "id": 23, "type": "single", "category": "UDP・チェックサム",
+    "question_en": "Given 16-bit words: 0xAAAA and 0x5555.\nCompute the Internet checksum (one’s complement sum).",
+    "question_ja": "16ビットワード 0xAAAA と 0x5555 が与えられています。インターネットチェックサム（1の補数和による）を計算してください。",
+    "options": [
+      {"key": "A", "en": "0x0000", "ja": ""},
+      {"key": "B", "en": "0xFFFF", "ja": ""},
+      {"key": "C", "en": "0xAAAA", "ja": ""},
+      {"key": "D", "en": "0x5555", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "公式：チェックサム = ~(1の補数和)。\n① 0xAAAA + 0x5555 = 0xFFFF（1010… と 0101… でちょうど全ビット1、桁あふれなし）。\n② ビット反転：~0xFFFF = 0x0000（A）。\nB（0xFFFF）は反転前の和です。",
+    "note_ja": "問題文に「(one’s complement sum)」とありますが、「インターネットチェックサム」はその和をさらにビット反転した値です。和そのもの（0xFFFF）を答えさせる意図と読めなくもない曖昧さがありますが、チェックサムの定義どおりAを正解としています。"
+  },
+  {
+    "id": 24, "type": "single", "category": "UDP・チェックサム",
+    "question_en": "UDP provides ______ service.",
+    "question_ja": "UDPは ______ なサービスを提供します。",
+    "options": [
+      {"key": "A", "en": "unreliable and unordered", "ja": "信頼性がなく順序も保証しない"},
+      {"key": "B", "en": "connection-oriented", "ja": "コネクション型"},
+      {"key": "C", "en": "reliable and ordered", "ja": "信頼性があり順序も保証する"},
+      {"key": "D", "en": "error-free", "ja": "誤りのない"}
+    ],
+    "answer": "A",
+    "explanation_ja": "UDPはコネクションレスで、再送も順序制御もしない「信頼性なし・順序保証なし」のサービスです。B・CはTCPの特徴です。チェックサムで誤り検出はできますが訂正はしないので「error-free」でもありません。",
+    "note_ja": ""
+  },
+  {
+    "id": 25, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "Go-Back-N sender maintains …",
+    "question_ja": "Go-Back-Nの送信側が保持するのは…",
+    "options": [
+      {"key": "A", "en": "one timer for oldest unACKed packet", "ja": "最も古い未ACKパケット用のタイマ1つ"},
+      {"key": "B", "en": "multiple timers per ACK", "ja": "ACKごとの複数のタイマ"},
+      {"key": "C", "en": "one timer per packet", "ja": "パケットごとに1つのタイマ"},
+      {"key": "D", "en": "no timer", "ja": "タイマなし"}
+    ],
+    "answer": "A",
+    "explanation_ja": "GBNはタイムアウト時に未ACKのものを全部再送するので、最も古い未ACKパケット用のタイマが1つあれば足ります。パケットごとにタイマを持つ（C）のはSelective Repeatです。",
+    "note_ja": ""
+  },
+  {
+    "id": 26, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "If a frame is lost in Go-Back-N, the sender …",
+    "question_ja": "Go-Back-Nでフレームが失われた場合、送信側は…",
+    "options": [
+      {"key": "A", "en": "resends all unacknowledged frames", "ja": "未確認応答のフレームをすべて再送する"},
+      {"key": "B", "en": "waits", "ja": "待つ"},
+      {"key": "C", "en": "resends only lost frame", "ja": "失われたフレームだけを再送する"},
+      {"key": "D", "en": "drops connection", "ja": "接続を切る"}
+    ],
+    "answer": "A",
+    "explanation_ja": "Go-Back-N（N個戻る）は名前のとおり、失われたフレーム以降の未ACKフレームをすべて再送します。失われたフレームだけを再送する（C）のはSelective Repeatです。",
+    "note_ja": ""
+  },
+  {
+    "id": 27, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "When timeout occurs in SR for packet n, sender …",
+    "question_ja": "Selective Repeatでパケットnのタイムアウトが起きたとき、送信側は…",
+    "options": [
+      {"key": "A", "en": "resends n only", "ja": "nだけを再送する"},
+      {"key": "B", "en": "resends all unACKed", "ja": "未ACKのものをすべて再送する"},
+      {"key": "C", "en": "stops", "ja": "停止する"},
+      {"key": "D", "en": "waits for duplicate ACK", "ja": "重複ACKを待つ"}
+    ],
+    "answer": "A",
+    "explanation_ja": "Selective Repeat（選択的再送）はパケットごとにタイマを持ち、タイムアウトしたパケットnだけを再送します。全部再送する（B）のはGo-Back-Nです。",
+    "note_ja": ""
+  },
+  {
+    "id": 28, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "Which of the following is the simplest form of flow control?",
+    "question_ja": "次のうち、最も単純なフロー制御はどれですか？",
+    "options": [
+      {"key": "A", "en": "Selective Repeat", "ja": ""},
+      {"key": "B", "en": "Go-Back-N", "ja": ""},
+      {"key": "C", "en": "Stop-and-Wait", "ja": ""},
+      {"key": "D", "en": "Sliding Window", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "Stop-and-Waitは1フレーム送ったらACKが来るまで待つだけの最も単純な方式です（ウィンドウサイズ1のスライディングウィンドウとも言えます）。GBN・SRはスライディングウィンドウを使うより複雑な方式です。",
+    "note_ja": ""
+  },
+  {
+    "id": 29, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "Receiver window in Selective Repeat …",
+    "question_ja": "Selective Repeatの受信ウィンドウは…",
+    "options": [
+      {"key": "A", "en": "stores only the next frame", "ja": "次のフレームだけを保持する"},
+      {"key": "B", "en": "buffers out-of-order frames", "ja": "順序が乱れたフレームをバッファする"},
+      {"key": "C", "en": "cannot shift", "ja": "移動できない"},
+      {"key": "D", "en": "is same as sender window", "ja": "送信ウィンドウと同じである"}
+    ],
+    "answer": "B",
+    "explanation_ja": "SRの受信側は順序の乱れたフレームもバッファしておき、欠けていたフレームが届いたらまとめて上位層に渡します。次のフレームしか受け付けない（A）のはGo-Back-Nの受信側です。",
+    "note_ja": "Dについて：SRでは通常、送信・受信ウィンドウを同じサイズにしますが、「同じものである」わけではなく、受信ウィンドウの特徴としてはBが適切です。"
+  },
+  {
+    "id": 30, "type": "single", "category": "遅延・効率の計算",
+    "question_en": "Efficiency of Stop-and-Wait depends mainly on …",
+    "question_ja": "Stop-and-Waitの効率は主に何に依存しますか？",
+    "options": [
+      {"key": "A", "en": "propagation delay", "ja": "伝搬遅延"},
+      {"key": "B", "en": "frame size and bandwidth", "ja": "フレームサイズと帯域幅"},
+      {"key": "C", "en": "all of the above", "ja": "上記すべて"},
+      {"key": "D", "en": "ACK delay", "ja": "ACKの遅延"}
+    ],
+    "answer": "C",
+    "explanation_ja": "η = Tt ÷ (Tt + 2Tp)、Tt = L/R なので、効率はフレームサイズL・帯域幅R（伝送遅延）と伝搬遅延Tpの両方で決まります。よって「上記すべて（A と B）」です。",
+    "note_ja": "「all of the above」がCの位置にあり、後ろにD（ACK delay）が続く変則的な並びです。ここではA・Bの両方を指すと解釈します。※選択肢シャッフルON時は位置が変わるので、「A＋B」の意味として読んでください。"
+  },
+  {
+    "id": 31, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "What is the main advantage of using pipelining in reliable data transfer protocols?",
+    "question_ja": "信頼性のあるデータ転送プロトコルでパイプライン化を使う主な利点は何ですか？",
+    "options": [
+      {"key": "A", "en": "It allows multiple packets to be sent before receiving ACKs, increasing link utilization.", "ja": "ACKを受け取る前に複数のパケットを送れるため、リンク利用率が上がる。"},
+      {"key": "B", "en": "It eliminates the need for timers and retransmissions.", "ja": "タイマや再送が不要になる。"},
+      {"key": "C", "en": "It reduces the number of sequence numbers required.", "ja": "必要なシーケンス番号の数が減る。"},
+      {"key": "D", "en": "It ensures every packet is acknowledged before sending the next one.", "ja": "次を送る前にすべてのパケットのACKを確実に受け取る。"}
+    ],
+    "answer": "A",
+    "explanation_ja": "パイプライン化はACKを待たずに複数パケットを送ることで、Stop-and-Waitの「待ち時間」を埋めてリンク利用率を高めます。タイマや再送は依然必要で、シーケンス番号はむしろ多く必要になります。Dは Stop-and-Wait の説明です。",
+    "note_ja": ""
+  },
+  {
+    "id": 32, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "The two main pipelined protocols are …",
+    "question_ja": "代表的な2つのパイプライン化プロトコルは…",
+    "options": [
+      {"key": "A", "en": "Go-Back-N and Selective Repeat", "ja": ""},
+      {"key": "B", "en": "Go-Forward and Come-Back", "ja": ""},
+      {"key": "C", "en": "Aloha", "ja": ""},
+      {"key": "D", "en": "Stop-and-Wait", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "パイプライン型の信頼性転送プロトコルの代表はGo-Back-NとSelective Repeatです。Stop-and-Waitはパイプライン化しない方式、Alohaは多元接続（MAC）プロトコル、Bは存在しません。",
+    "note_ja": ""
+  },
+  {
+    "id": 33, "type": "single", "category": "TCP",
+    "question_en": "TCP acknowledgment number represents:",
+    "question_ja": "TCPの確認応答番号は何を表しますか？",
+    "options": [
+      {"key": "A", "en": "The total data transmitted", "ja": "送信したデータの総量"},
+      {"key": "B", "en": "The last byte received", "ja": "最後に受信したバイト"},
+      {"key": "C", "en": "The next byte expected", "ja": "次に受信を期待するバイト"},
+      {"key": "D", "en": "The size of the receive window", "ja": "受信ウィンドウのサイズ"}
+    ],
+    "answer": "C",
+    "explanation_ja": "TCPのACK番号は「次に受け取りたいバイトのシーケンス番号」です（最後に受信したバイト＋1）。Bは1ずれているので注意。受信ウィンドウのサイズは別のフィールド（Window）で通知します。",
+    "note_ja": ""
+  },
+  {
+    "id": 34, "type": "single", "category": "TCP",
+    "question_en": "The ACK flag indicates:",
+    "question_ja": "ACKフラグは何を示しますか？",
+    "options": [
+      {"key": "A", "en": "Data transmission complete", "ja": "データ送信の完了"},
+      {"key": "B", "en": "Connection closing", "ja": "接続の終了"},
+      {"key": "C", "en": "Acknowledgment field valid", "ja": "確認応答番号フィールドが有効であること"},
+      {"key": "D", "en": "Reset command", "ja": "リセット命令"}
+    ],
+    "answer": "C",
+    "explanation_ja": "ACKフラグが1のとき、ヘッダの確認応答番号フィールドが有効であることを示します。接続終了はFIN、リセットはRSTフラグです。",
+    "note_ja": ""
+  },
+  {
+    "id": 35, "type": "single", "category": "TCP",
+    "question_en": "Typical value of a in TCP RTT estimation is:",
+    "question_ja": "TCPのRTT推定における a（α）の典型的な値はどれですか？",
+    "options": [
+      {"key": "A", "en": "0.05", "ja": ""},
+      {"key": "B", "en": "0.1", "ja": ""},
+      {"key": "C", "en": "0.25", "ja": ""},
+      {"key": "D", "en": "0.125", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "EstimatedRTT = (1−α)×EstimatedRTT + α×SampleRTT で、推奨値は α = 0.125（= 1/8）です。0.25（= 1/4）はRTTのばらつき DevRTT 用の β の推奨値なので混同しないように。覚え方：α は 1/8、β は 1/4。",
+    "note_ja": "原文は「a」ですが、EWMAの係数 α（アルファ）のことです。"
+  },
+  {
+    "id": 36, "type": "single", "category": "TCP",
+    "question_en": "The full form of MSS is:",
+    "question_ja": "MSSの正式名称はどれですか？",
+    "options": [
+      {"key": "A", "en": "Minimum Segment Size", "ja": "最小セグメントサイズ"},
+      {"key": "B", "en": "Maximum Send Size", "ja": "最大送信サイズ"},
+      {"key": "C", "en": "Maximum Segment Size", "ja": "最大セグメントサイズ"},
+      {"key": "D", "en": "Mean Send Speed", "ja": "平均送信速度"}
+    ],
+    "answer": "C",
+    "explanation_ja": "MSS = Maximum Segment Size（TCPセグメントに載せられるデータ部分の最大長）です。イーサネットではMTU 1500 − IPヘッダ20 − TCPヘッダ20 = 1460バイトが典型値です。",
+    "note_ja": ""
+  },
+  {
+    "id": 37, "type": "single", "category": "TCP",
+    "question_en": "TCP timeout must be set:",
+    "question_ja": "TCPのタイムアウト値はどのように設定しなければなりませんか？",
+    "options": [
+      {"key": "A", "en": "Randomly", "ja": "ランダムに"},
+      {"key": "B", "en": "Shorter than RTT", "ja": "RTTより短く"},
+      {"key": "C", "en": "Equal to RTT", "ja": "RTTと等しく"},
+      {"key": "D", "en": "Longer than RTT", "ja": "RTTより長く"}
+    ],
+    "answer": "D",
+    "explanation_ja": "タイムアウトがRTTより短いと、ACKが届く前に不要な再送が起きます。そのため TimeoutInterval = EstimatedRTT + 4×DevRTT のようにRTTより長めに設定します。",
+    "note_ja": ""
+  },
+  {
+    "id": 38, "type": "single", "category": "TCP",
+    "question_en": "TCP uses what kind of acknowledgment?",
+    "question_ja": "TCPはどのような種類の確認応答を使いますか？",
+    "options": [
+      {"key": "A", "en": "Random", "ja": "ランダム"},
+      {"key": "B", "en": "Negative", "ja": "否定応答（NAK）"},
+      {"key": "C", "en": "Selective", "ja": "選択的"},
+      {"key": "D", "en": "Cumulative", "ja": "累積"}
+    ],
+    "answer": "D",
+    "explanation_ja": "TCPのACKは累積確認応答で、「ACK番号 n ＝ n−1 バイト目まではすべて受け取った」という意味です。NAKは使いません。",
+    "note_ja": "TCPにはオプションとしてSACK（Selective ACK）もありますが、基本の確認応答方式は累積（Cumulative）です。"
+  },
+  {
+    "id": 39, "type": "single", "category": "TCP",
+    "question_en": "In 3-way handshake, the server replies with:",
+    "question_ja": "3ウェイハンドシェイクで、サーバは何を返しますか？",
+    "options": [
+      {"key": "A", "en": "FIN", "ja": ""},
+      {"key": "B", "en": "SYN+ACK", "ja": ""},
+      {"key": "C", "en": "SYN", "ja": ""},
+      {"key": "D", "en": "ACK only", "ja": "ACKのみ"}
+    ],
+    "answer": "B",
+    "explanation_ja": "3ウェイハンドシェイクは ①クライアント→SYN、②サーバ→SYN+ACK、③クライアント→ACK の順です。サーバはクライアントのSYNへのACKと自分のSYNを1つのセグメントで返します。FINは切断時に使います。",
+    "note_ja": ""
+  },
+  {
+    "id": 40, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "Which of the following is a unicast address?",
+    "question_ja": "次のうち、ユニキャストアドレスはどれですか？",
+    "options": [
+      {"key": "A", "en": "192.168.0.1", "ja": ""},
+      {"key": "B", "en": "0.0.0.0", "ja": ""},
+      {"key": "C", "en": "255.255.255.255", "ja": ""},
+      {"key": "D", "en": "127.0.0.1", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "192.168.0.1はプライベートアドレスですが、1台のホストを指す通常のユニキャストアドレスです。0.0.0.0は「不定／このホスト」（ルーティング表ではデフォルトルート）、255.255.255.255は限定ブロードキャスト、127.0.0.1はループバック（自分自身）という特殊用途のアドレスです。",
+    "note_ja": "127.0.0.1（ループバック）も技術的にはユニキャストアドレスの一種ですが、ネットワーク上の通常のホストを指すアドレスとして想定される答えはAです。"
+  },
+  {
+    "id": 41, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "ARP is used to map:",
+    "question_ja": "ARPは何を対応付けるために使われますか？",
+    "options": [
+      {"key": "A", "en": "DNS to IP", "ja": "DNS名 → IP"},
+      {"key": "B", "en": "IP to MAC", "ja": "IP → MAC"},
+      {"key": "C", "en": "MAC to IP", "ja": "MAC → IP"},
+      {"key": "D", "en": "IP to Port", "ja": "IP → ポート"}
+    ],
+    "answer": "B",
+    "explanation_ja": "ARP（Address Resolution Protocol）はIPアドレスからMACアドレスを求めます。逆のMAC→IP（C）はRARP（現在はDHCPなどが担当）、名前→IP（A）はDNSの役目です。",
+    "note_ja": ""
+  },
+  {
+    "id": 42, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "Which layer handles logical addressing in the TCP/IP model?",
+    "question_ja": "TCP/IPモデルで論理アドレッシングを扱う層はどれですか？",
+    "options": [
+      {"key": "A", "en": "Physical", "ja": "物理層"},
+      {"key": "B", "en": "Data Link", "ja": "データリンク層"},
+      {"key": "C", "en": "Transport", "ja": "トランスポート層"},
+      {"key": "D", "en": "Network", "ja": "ネットワーク層"}
+    ],
+    "answer": "D",
+    "explanation_ja": "論理アドレス＝IPアドレスで、ネットワーク層（インターネット層）が扱います。データリンク層が扱うのは物理アドレス（MACアドレス）、トランスポート層はポート番号です。",
+    "note_ja": ""
+  },
+  {
+    "id": 43, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "The protocol used to obtain IP configuration dynamically is:",
+    "question_ja": "IP設定を動的に取得するために使われるプロトコルはどれですか？",
+    "options": [
+      {"key": "A", "en": "ICMP", "ja": ""},
+      {"key": "B", "en": "ARP", "ja": ""},
+      {"key": "C", "en": "DHCP", "ja": ""},
+      {"key": "D", "en": "NAT", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "DHCP（Dynamic Host Configuration Protocol）がIPアドレス・サブネットマスク・デフォルトゲートウェイ・DNSサーバなどを自動配布します。ICMPは制御・診断用、ARPはIP→MAC変換、NATはアドレス変換です。DHCPはUDPのポート67（サーバ）/68（クライアント）を使います。",
+    "note_ja": ""
+  },
+  {
+    "id": 44, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "An IPv4 address has ___ bits.",
+    "question_ja": "IPv4アドレスは ___ ビットです。",
+    "options": [
+      {"key": "A", "en": "48", "ja": ""},
+      {"key": "B", "en": "16", "ja": ""},
+      {"key": "C", "en": "64", "ja": ""},
+      {"key": "D", "en": "32", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "IPv4アドレスは8ビット×4組＝32ビットです。48ビットはMACアドレス、IPv6は128ビットです。覚え方：IPv4 32、MAC 48、IPv6 128。",
+    "note_ja": ""
+  },
+  {
+    "id": 45, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "A router connecting two different LANs must maintain which table?",
+    "question_ja": "2つの異なるLANをつなぐルータが必ず保持しなければならない表はどれですか？",
+    "options": [
+      {"key": "A", "en": "ARP Table", "ja": "ARPテーブル"},
+      {"key": "B", "en": "Routing Table", "ja": "ルーティングテーブル"},
+      {"key": "C", "en": "MAC Table", "ja": "MACアドレステーブル"},
+      {"key": "D", "en": "DNS Table", "ja": "DNSテーブル"}
+    ],
+    "answer": "B",
+    "explanation_ja": "ルータは宛先IPアドレスから転送先インタフェースを決めるため、ルーティングテーブルが必須です。MACアドレステーブルはスイッチ（L2）が使う表です。",
+    "note_ja": "実際のルータはARPテーブルも持ちますが、「ルータとして本質的に必要な表」はルーティングテーブルです。"
+  },
+  {
+    "id": 46, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "In a routing table, the default route is indicated by:",
+    "question_ja": "ルーティングテーブルで、デフォルトルートは何で表されますか？",
+    "options": [
+      {"key": "A", "en": "255.255.255.255", "ja": ""},
+      {"key": "B", "en": "0.0.0.0", "ja": ""},
+      {"key": "C", "en": "127.0.0.1", "ja": ""},
+      {"key": "D", "en": "255.0.0.0", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "デフォルトルートは 0.0.0.0/0（マスクのビット数0＝すべての宛先に一致）で表します。最長一致で他に一致する経路がない場合に使われます。255.255.255.255はブロードキャスト、127.0.0.1はループバックです。",
+    "note_ja": ""
+  },
+  {
+    "id": 47, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "Which of the following best describes a subnet?",
+    "question_ja": "サブネットの説明として最も適切なものはどれですか？",
+    "options": [
+      {"key": "A", "en": "A type of routing protocol", "ja": "ルーティングプロトコルの一種"},
+      {"key": "B", "en": "A physical cable used to connect computers", "ja": "コンピュータをつなぐ物理ケーブル"},
+      {"key": "C", "en": "A unique IP address", "ja": "一意のIPアドレス"},
+      {"key": "D", "en": "A portion of a network that shares the same network prefix", "ja": "同じネットワークプレフィックスを共有するネットワークの一部分"}
+    ],
+    "answer": "D",
+    "explanation_ja": "サブネットは、同じネットワークプレフィックス（ネットワーク部）を持つアドレスの集まり＝ネットワークを分割した一部分です。ルータを介さずに互いに到達できる範囲でもあります。",
+    "note_ja": ""
+  },
+  {
+    "id": 48, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "VLSM is most useful when:",
+    "question_ja": "VLSMが最も役に立つのはどのような場合ですか？",
+    "options": [
+      {"key": "A", "en": "Using static routing only", "ja": "静的ルーティングだけを使う場合"},
+      {"key": "B", "en": "DNS is not available", "ja": "DNSが使えない場合"},
+      {"key": "C", "en": "Networks require flexible subnet sizing", "ja": "ネットワークに柔軟なサブネットサイズが必要な場合"},
+      {"key": "D", "en": "Every subnet requires the same number of hosts", "ja": "すべてのサブネットで同じホスト数が必要な場合"}
+    ],
+    "answer": "C",
+    "explanation_ja": "VLSM（可変長サブネットマスク）はサブネットごとに異なるマスク長を使えるので、ホスト数が異なるサブネットを無駄なく作れます。全サブネットが同じサイズ（D）なら固定長マスクで十分です。",
+    "note_ja": ""
+  },
+  {
+    "id": 49, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "Which layer is responsible for routing?",
+    "question_ja": "ルーティングを担当する層はどれですか？",
+    "options": [
+      {"key": "A", "en": "Physical", "ja": "物理層"},
+      {"key": "B", "en": "Data Link", "ja": "データリンク層"},
+      {"key": "C", "en": "Transport", "ja": "トランスポート層"},
+      {"key": "D", "en": "Network", "ja": "ネットワーク層"}
+    ],
+    "answer": "D",
+    "explanation_ja": "ルーティング（宛先までの経路選択）はネットワーク層（第3層）の役割で、ルータはL3機器です。データリンク層は同一リンク内の転送（スイッチ）、トランスポート層は端末間（プロセス間）の通信を担います。",
+    "note_ja": ""
+  },
+  {
+    "id": 50, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "What does VLSM stand for?",
+    "question_ja": "VLSMは何の略ですか？",
+    "options": [
+      {"key": "A", "en": "Virtual Layer Subnet Mechanism", "ja": ""},
+      {"key": "B", "en": "Variable Length Subnet Mask", "ja": "可変長サブネットマスク"},
+      {"key": "C", "en": "Variable Logical Subnet Mask", "ja": ""},
+      {"key": "D", "en": "Verified LAN Subnet Model", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "VLSM = Variable Length Subnet Mask（可変長サブネットマスク）です。「長さ（Length）が可変」＝マスクの長さ（/24, /26 など）をサブネットごとに変えられる、と覚えましょう。",
+    "note_ja": ""
+  },
+  {
+    "id": 51, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "The network ID of 192.168.10.35/24 is:",
+    "question_ja": "192.168.10.35/24 のネットワークIDはどれですか？",
+    "options": [
+      {"key": "A", "en": "192.168.10.1", "ja": ""},
+      {"key": "B", "en": "192.168.10.255", "ja": ""},
+      {"key": "C", "en": "192.168.10.0", "ja": ""},
+      {"key": "D", "en": "192.168.10.35", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "公式：ネットワークID = IPアドレス AND サブネットマスク。\n/24 のマスクは 255.255.255.0。\n192.168.10.35 AND 255.255.255.0 = 192.168.10.0（C）。\n（ホスト部8ビットをすべて0にする。すべて1にした 192.168.10.255 はブロードキャストアドレス。）",
+    "note_ja": ""
+  },
+  {
+    "id": 52, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "In binary, subnet mask 255.255.255.0 corresponds to how many 1 bits?",
+    "question_ja": "サブネットマスク 255.255.255.0 は、2進数で1のビットがいくつありますか？",
+    "options": [
+      {"key": "A", "en": "8", "ja": ""},
+      {"key": "B", "en": "16", "ja": ""},
+      {"key": "C", "en": "24", "ja": ""},
+      {"key": "D", "en": "32", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "255 = 11111111（1が8個）なので、255.255.255.0 は 8 + 8 + 8 + 0 = 24個の1 → /24 です。",
+    "note_ja": ""
+  },
+  {
+    "id": 53, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "The longest-prefix match rule means:",
+    "question_ja": "最長プレフィックス一致のルールとは何を意味しますか？",
+    "options": [
+      {"key": "A", "en": "Choose the first match", "ja": "最初に一致したものを選ぶ"},
+      {"key": "B", "en": "Choose the fastest route", "ja": "最も速い経路を選ぶ"},
+      {"key": "C", "en": "Choose the route with the most specific subnet mask", "ja": "最も具体的な（長い）サブネットマスクの経路を選ぶ"},
+      {"key": "D", "en": "Choose the route with the smallest metric", "ja": "メトリックが最小の経路を選ぶ"}
+    ],
+    "answer": "C",
+    "explanation_ja": "宛先に一致するエントリが複数あるとき、プレフィックス長が最も長い（＝最も範囲が狭く具体的な）エントリを選ぶルールです。例：10.3.5.9 なら /8 より /16、/16 より /24 を優先（Q66参照）。",
+    "note_ja": ""
+  },
+  {
+    "id": 54, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "The broadcast address of 192.168.1.0/25 is:",
+    "question_ja": "192.168.1.0/25 のブロードキャストアドレスはどれですか？",
+    "options": [
+      {"key": "A", "en": "192.168.1.255", "ja": ""},
+      {"key": "B", "en": "192.168.1.0", "ja": ""},
+      {"key": "C", "en": "192.168.1.128", "ja": ""},
+      {"key": "D", "en": "192.168.1.127", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "公式：ブロックサイズ = 2^(32−プレフィックス長)、ブロードキャスト = ネットワークアドレス + ブロックサイズ − 1。\n/25 → 2^(32−25) = 2^7 = 128。\n192.168.1.0 + 128 − 1 → 192.168.1.127（D）。\n192.168.1.255 は /24 の場合、192.168.1.128 は次のサブネットの先頭です。",
+    "note_ja": ""
+  },
+  {
+    "id": 55, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "Which class of IP addresses allows up to 16 million hosts?",
+    "question_ja": "最大約1600万台のホストを収容できるIPアドレスのクラスはどれですか？",
+    "options": [
+      {"key": "A", "en": "Class D", "ja": "クラスD"},
+      {"key": "B", "en": "Class C", "ja": "クラスC"},
+      {"key": "C", "en": "Class A", "ja": "クラスA"},
+      {"key": "D", "en": "Class B", "ja": "クラスB"}
+    ],
+    "answer": "C",
+    "explanation_ja": "クラスAはネットワーク部8ビット・ホスト部24ビットなので、2^24 − 2 = 16,777,214台（約1677万）。クラスBは 2^16 − 2 = 65,534台、クラスCは 2^8 − 2 = 254台、クラスDはマルチキャスト用でホストを割り当てません。",
+    "note_ja": ""
+  },
+  {
+    "id": 56, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "If a router aggregates 4 networks of /26 each, the resulting prefix is:",
+    "question_ja": "ルータが /26 のネットワーク4つを集約すると、結果のプレフィックスはどれですか？",
+    "options": [
+      {"key": "A", "en": "/25", "ja": ""},
+      {"key": "B", "en": "/23", "ja": ""},
+      {"key": "C", "en": "/22", "ja": ""},
+      {"key": "D", "en": "/24", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "公式：2^n 個のネットワークを集約するとプレフィックスは n ビット短くなる。\n4 = 2^2 → n = 2。\n/26 − 2 = /24（D）。\n確認：/26 は64アドレス、64 × 4 = 256 アドレス = /24。",
+    "note_ja": "4つの /26 が連続していて、境界がそろっている（例：x.x.x.0/26〜x.x.x.192/26）ことが前提です。"
+  },
+  {
+    "id": 57, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "The prefix length /24 means:",
+    "question_ja": "プレフィックス長 /24 は何を意味しますか？",
+    "options": [
+      {"key": "A", "en": "16 bits for host", "ja": "ホスト部が16ビット"},
+      {"key": "B", "en": "8 bits for network", "ja": "ネットワーク部が8ビット"},
+      {"key": "C", "en": "24 bits for network, 8 bits for host", "ja": "ネットワーク部24ビット、ホスト部8ビット"},
+      {"key": "D", "en": "24 bits for host", "ja": "ホスト部が24ビット"}
+    ],
+    "answer": "C",
+    "explanation_ja": "/24 は先頭24ビットがネットワーク部という意味で、残り 32 − 24 = 8 ビットがホスト部です。",
+    "note_ja": ""
+  },
+  {
+    "id": 58, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "The concept of “variable-length subnet mask” (VLSM) is:",
+    "question_ja": "「可変長サブネットマスク」（VLSM）の考え方はどれですか？",
+    "options": [
+      {"key": "A", "en": "Using longer mask than /32", "ja": "/32より長いマスクを使う"},
+      {"key": "B", "en": "Using same subnet mask for all subnets", "ja": "すべてのサブネットで同じマスクを使う"},
+      {"key": "C", "en": "Using different subnet masks for different subnets", "ja": "サブネットごとに異なるマスクを使う"},
+      {"key": "D", "en": "Ignoring mask length", "ja": "マスク長を無視する"}
+    ],
+    "answer": "C",
+    "explanation_ja": "VLSMはサブネットごとに異なる長さのマスクを使う考え方です。IPv4で/32より長いマスクは存在せず（A）、全部同じマスク（B）は固定長サブネット（FLSM）です。",
+    "note_ja": ""
+  },
+  {
+    "id": 59, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "The concept of “supernetting” refers to:",
+    "question_ja": "「スーパーネット化」の考え方はどれを指しますか？",
+    "options": [
+      {"key": "A", "en": "Removing IP addresses from a network", "ja": "ネットワークからIPアドレスを取り除く"},
+      {"key": "B", "en": "Combining multiple subnets into a larger network", "ja": "複数のサブネットをまとめて大きなネットワークにする"},
+      {"key": "C", "en": "Subdividing one network into smaller parts", "ja": "1つのネットワークを小さく分割する"},
+      {"key": "D", "en": "Creating virtual LANs", "ja": "仮想LANを作る"}
+    ],
+    "answer": "B",
+    "explanation_ja": "スーパーネット化（経路集約）は複数の連続したネットワークを1つの大きなプレフィックスにまとめることで、ルーティング表を小さくできます。分割（C）はサブネット化で逆の操作です。VLANはスイッチの機能です。",
+    "note_ja": ""
+  },
+  {
+    "id": 60, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "CIDR uses what to express subnet masks:",
+    "question_ja": "CIDRはサブネットマスクを何で表しますか？",
+    "options": [
+      {"key": "A", "en": "Dotted decimal", "ja": "ドット付き10進表記"},
+      {"key": "B", "en": "Prefix notation", "ja": "プレフィックス表記"},
+      {"key": "C", "en": "Hexadecimal code", "ja": "16進コード"},
+      {"key": "D", "en": "Binary code only", "ja": "2進コードのみ"}
+    ],
+    "answer": "B",
+    "explanation_ja": "CIDRでは「/24」のように、マスクの1のビット数を書くプレフィックス表記（スラッシュ表記）を使います。255.255.255.0 のようなドット付き10進表記は従来のマスクの書き方です。",
+    "note_ja": ""
+  },
+  {
+    "id": 61, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "Find the broadcast address for 172.16.33.71/20:",
+    "question_ja": "172.16.33.71/20 のブロードキャストアドレスを求めてください。",
+    "options": [
+      {"key": "A", "en": "172.16.63.255", "ja": ""},
+      {"key": "B", "en": "172.16.33.255", "ja": ""},
+      {"key": "C", "en": "172.16.32.255", "ja": ""},
+      {"key": "D", "en": "172.16.47.255", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "公式：注目オクテットのブロックサイズ = 256 − マスク値、ブロードキャスト = ネットワーク + ブロック − 1。\n/20 → マスク 255.255.240.0、第3オクテットのブロックサイズ = 256 − 240 = 16。\n33 を含む16刻みの範囲：32〜47（32 = 16×2）。\nネットワーク = 172.16.32.0、ブロードキャスト = 172.16.47.255（D）。",
+    "note_ja": ""
+  },
+  {
+    "id": 62, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "CIDR notation /20 corresponds to subnet mask:",
+    "question_ja": "CIDR表記 /20 に対応するサブネットマスクはどれですか？",
+    "options": [
+      {"key": "A", "en": "255.255.255.0", "ja": ""},
+      {"key": "B", "en": "255.255.248.0", "ja": ""},
+      {"key": "C", "en": "255.255.240.0", "ja": ""},
+      {"key": "D", "en": "255.255.255.240", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "/20 = 8 + 8 + 4 ビット。第3オクテットは上位4ビットが1 → 11110000 = 128+64+32+16 = 240。よって 255.255.240.0（C）。255.255.248.0 は /21、255.255.255.240 は /28 です。覚え方：1の数1〜8 → 128, 192, 224, 240, 248, 252, 254, 255。",
+    "note_ja": ""
+  },
+  {
+    "id": 63, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "What is the prefix length for subnet mask 255.255.255.128:",
+    "question_ja": "サブネットマスク 255.255.255.128 のプレフィックス長はどれですか？",
+    "options": [
+      {"key": "A", "en": "/26", "ja": ""},
+      {"key": "B", "en": "/28", "ja": ""},
+      {"key": "C", "en": "/27", "ja": ""},
+      {"key": "D", "en": "/25", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "128 = 10000000（1が1個）。よって 8 + 8 + 8 + 1 = 25 → /25（D）。ちなみに .192 は /26、.224 は /27、.240 は /28 です。",
+    "note_ja": ""
+  },
+  {
+    "id": 64, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "The smallest possible subnet (usable for 2 hosts) is:",
+    "question_ja": "（2台のホストが使える）最小のサブネットはどれですか？",
+    "options": [
+      {"key": "A", "en": "/29", "ja": ""},
+      {"key": "B", "en": "/31", "ja": ""},
+      {"key": "C", "en": "/28", "ja": ""},
+      {"key": "D", "en": "/30", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "公式：使用可能ホスト数 = 2^(ホストビット数) − 2（ネットワークアドレスとブロードキャストアドレスを除く）。\n/30 → 2^2 − 2 = 2台。/31 → 2^1 − 2 = 0台、/29 → 2^3 − 2 = 6台。\nよって2台使える最小のサブネットは /30（D）。ルータ間のポイントツーポイント接続でよく使われます。",
+    "note_ja": "RFC 3021 では、ポイントツーポイントリンクに限り /31 で2台を使うことが認められています。ただし授業の一般的な計算（−2する）では /30 が答えです。"
+  },
+  {
+    "id": 65, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "How many packets can a Selective Repeat sender have outstanding without risking ambiguity, if sequence numbers are 4 bits?",
+    "question_ja": "シーケンス番号が4ビットのとき、Selective Repeatの送信側は曖昧さの危険なしに未確認のパケットを最大いくつ持てますか？",
+    "options": [
+      {"key": "A", "en": "8", "ja": ""},
+      {"key": "B", "en": "16", "ja": ""},
+      {"key": "C", "en": "15", "ja": ""},
+      {"key": "D", "en": "7", "ja": ""}
+    ],
+    "answer": "A",
+    "explanation_ja": "公式：SRのウィンドウサイズ ≤ 2^k ÷ 2 = 2^(k−1)（k = シーケンス番号のビット数）。\nk = 4 → 2^4 ÷ 2 = 16 ÷ 2 = 8（A）。\nGo-Back-N なら 2^k − 1 = 15（C）になるので混同しないように。",
+    "note_ja": ""
+  },
+  {
+    "id": 66, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "A router receives a packet with destination 10.3.5.9.\nIts routing table has:\n・10.0.0.0/8 → eth0\n・10.3.0.0/16 → eth1\n・10.3.5.0/24 → eth2\nWhich interface is used?",
+    "question_ja": "ルータが宛先 10.3.5.9 のパケットを受け取りました。ルーティングテーブルは次のとおりです（10.0.0.0/8 → eth0、10.3.0.0/16 → eth1、10.3.5.0/24 → eth2）。どのインタフェースが使われますか？",
+    "options": [
+      {"key": "A", "en": "eth0", "ja": ""},
+      {"key": "B", "en": "Drop", "ja": "破棄"},
+      {"key": "C", "en": "eth1", "ja": ""},
+      {"key": "D", "en": "eth2", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "10.3.5.9 は3つのエントリすべてに一致しますが、最長プレフィックス一致により最も長い /24（10.3.5.0/24）が選ばれ、eth2 から送出されます。",
+    "note_ja": ""
+  },
+  {
+    "id": 67, "type": "single", "category": "TCP",
+    "question_en": "Which TCP flag combination indicates connection termination request?",
+    "question_ja": "接続終了の要求を示すTCPフラグ（の組み合わせ）はどれですか？",
+    "options": [
+      {"key": "A", "en": "RST", "ja": ""},
+      {"key": "B", "en": "FIN", "ja": ""},
+      {"key": "C", "en": "URG", "ja": ""},
+      {"key": "D", "en": "SYN+ACK", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "FIN（finish）が正常な接続終了の要求です。RSTは接続の強制リセット（異常終了）、URGは緊急データ、SYN+ACKは接続確立時の応答です。",
+    "note_ja": ""
+  },
+  {
+    "id": 68, "type": "single", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "In Go-Back-N with window size 5, the receiver expects packet #7 but receives #8.\nWhat does the receiver send?",
+    "question_ja": "ウィンドウサイズ5のGo-Back-Nで、受信側はパケット#7を期待していますが#8を受信しました。受信側は何を送りますか？",
+    "options": [
+      {"key": "A", "en": "ACK8", "ja": ""},
+      {"key": "B", "en": "ACK5", "ja": ""},
+      {"key": "C", "en": "No ACK until #7 arrives", "ja": "#7が届くまでACKを送らない"},
+      {"key": "D", "en": "ACK7", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "GBNの受信側は順序外の#8を破棄し、まだ#7を受け取っていないことを伝える重複ACKを返します。TCP流（次に欲しい番号をACKする）では「ACK7」です。#8をACKする（A）とSRのような動作になり、何も送らない（C）のはGBNの動作ではありません。",
+    "note_ja": "Kurose流（最後に順番どおり受け取った番号をACKする）なら ACK6 になりますが、選択肢にありません。ここではTCP流（次に欲しい番号をACKする）でDとしています。"
+  },
+  {
+    "id": 69, "type": "single", "category": "IP・ネットワーク層",
+    "question_en": "A NAT router translates outgoing packets by modifying:",
+    "question_ja": "NATルータは送信（外向き）パケットの何を書き換えて変換しますか？",
+    "options": [
+      {"key": "A", "en": "Only source IP and source port", "ja": "送信元IPと送信元ポートのみ"},
+      {"key": "B", "en": "Only MAC address", "ja": "MACアドレスのみ"},
+      {"key": "C", "en": "Only destination IP", "ja": "宛先IPのみ"},
+      {"key": "D", "en": "TTL and checksum only", "ja": "TTLとチェックサムのみ"}
+    ],
+    "answer": "A",
+    "explanation_ja": "NAT（正確にはNAPT）は外向きパケットの送信元プライベートIP:ポートを、グローバルIP:新しいポートに書き換え、その対応をNAT変換表に記録します。戻りのパケットでは宛先IP:ポートを逆変換します。",
+    "note_ja": "書き換えに伴ってチェックサムも再計算されるので「Only」は厳密ではありませんが、変換の本質は送信元IPとポートの書き換えです。"
+  },
+  {
+    "id": 70, "type": "single", "category": "遅延・効率の計算",
+    "question_en": "A 1,200-byte packet is sent on a 12 Mbps link. Propagation delay is 4 ms.\nWhat is the end-to-end delay?",
+    "question_ja": "1,200バイトのパケットを12 Mbpsのリンクで送ります。伝搬遅延は4 msです。エンドツーエンド遅延はいくらですか？",
+    "options": [
+      {"key": "A", "en": "8.0ms", "ja": ""},
+      {"key": "B", "en": "4.8ms", "ja": ""},
+      {"key": "C", "en": "6.0ms", "ja": ""},
+      {"key": "D", "en": "5.0ms", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "公式：遅延 = 伝送遅延 Tt + 伝搬遅延 Tp、Tt = L/R。\nTt = 1,200 B × 8 = 9,600 bit ÷ 12,000,000 bps = 0.0008 s = 0.8 ms。\n遅延 = 0.8 + 4 = 4.8 ms（B）。\nバイト→ビット（×8）の変換を忘れると 0.1 ms となり 4.1 ms になってしまうので注意。",
+    "note_ja": ""
+  },
+  {
+    "id": 71, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "Which is the broadcast address of 192.168.50.129/26?",
+    "question_ja": "192.168.50.129/26 のブロードキャストアドレスはどれですか？",
+    "options": [
+      {"key": "A", "en": "192.168.50.255", "ja": ""},
+      {"key": "B", "en": "192.168.50.191", "ja": ""},
+      {"key": "C", "en": "192.168.50.127", "ja": ""},
+      {"key": "D", "en": "192.168.50.159", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "公式：ブロックサイズ = 2^(32−26) = 64、ブロードキャスト = ネットワーク + 64 − 1。\n第4オクテットの区切り：0, 64, 128, 192。129 は 128〜191 の範囲。\nネットワーク = 192.168.50.128、ブロードキャスト = 128 + 64 − 1 = 191 → 192.168.50.191（B）。",
+    "note_ja": ""
+  },
+  {
+    "id": 72, "type": "single", "category": "遅延・効率の計算",
+    "question_en": "A link has RTT = 80 ms and bandwidth = 25 Mbps.\nWhat is the ideal TCP window to fill the pipe?",
+    "question_ja": "あるリンクのRTTは80 ms、帯域幅は25 Mbpsです。パイプを満たすのに理想的なTCPウィンドウサイズはいくらですか？",
+    "options": [
+      {"key": "A", "en": "160kB", "ja": ""},
+      {"key": "B", "en": "250kB", "ja": ""},
+      {"key": "C", "en": "400kB", "ja": ""},
+      {"key": "D", "en": "100kB", "ja": ""}
+    ],
+    "answer": "B",
+    "explanation_ja": "公式：ウィンドウ = 帯域幅遅延積（BDP）= R × RTT。\nBDP = 25,000,000 bps × 0.080 s = 2,000,000 bit。\n2,000,000 ÷ 8 = 250,000 B = 250 kB（B）。\nビット→バイト（÷8）を忘れると 2,000 kB になるので注意。",
+    "note_ja": ""
+  },
+  {
+    "id": 73, "type": "single", "category": "サブネット・CIDR",
+    "question_en": "Which aggregated prefix summarizes:\n192.168.40.0/24 and 192.168.41.0/24 ?",
+    "question_ja": "192.168.40.0/24 と 192.168.41.0/24 をまとめる集約プレフィックスはどれですか？",
+    "options": [
+      {"key": "A", "en": "192.168.41.0/23", "ja": ""},
+      {"key": "B", "en": "Cannot be aggregated", "ja": "集約できない"},
+      {"key": "C", "en": "192.168.40.0/22", "ja": ""},
+      {"key": "D", "en": "192.168.40.0/23", "ja": ""}
+    ],
+    "answer": "D",
+    "explanation_ja": "第3オクテットを2進数にすると 40 = 00101000、41 = 00101001 で、上位7ビットが共通です。共通ビット数 = 8 + 8 + 7 = 23 → 192.168.40.0/23（D）。\n41.0/23 は境界がずれていて正しいネットワークアドレスではありません（A）。/22 は 40〜43 まで含み範囲が広すぎます（C）。",
+    "note_ja": ""
+  },
+  {
+    "id": 74, "type": "single", "category": "TCP",
+    "question_en": "Given successive RTT samples: 100, 160, 140 ms.\nAssume EWMA α = 0.125, initial R = 100 ms.\nWhat is R after 3 updates?",
+    "question_ja": "連続するRTTサンプル 100, 160, 140 ms が与えられています。EWMAの α = 0.125、初期値 R = 100 ms とします。3回更新した後の R はいくらですか？",
+    "options": [
+      {"key": "A", "en": "150", "ja": ""},
+      {"key": "B", "en": "126", "ja": ""},
+      {"key": "C", "en": "118", "ja": ""},
+      {"key": "D", "en": "140", "ja": ""}
+    ],
+    "answer": "C",
+    "explanation_ja": "公式：R ← (1−α)R + αS（α = 0.125、1−α = 0.875）。\n1回目（S=100）：0.875×100 + 0.125×100 = 87.5 + 12.5 = 100。\n2回目（S=160）：0.875×100 + 0.125×160 = 87.5 + 20 = 107.5。\n3回目（S=140）：0.875×107.5 + 0.125×140 = 94.0625 + 17.5 = 111.5625 ≒ 111.6 ms。\nぴったりの選択肢はなく、最も近いのは 118（C）です。",
+    "note_ja": "正しい式 R = (1−α)R + αS で計算すると約111.6 msで、ぴったりの選択肢がありません。最も近いCを正解としていますが、重みを逆にした計算 R = αR + (1−α)S（100 → 152.5 → 約141.6 → D の140）を出題者が想定している可能性もあります。"
+  },
+  {
+    "id": 75, "type": "truefalse", "category": "ネットワーク基礎",
+    "question_en": "A Repeater (レイヤ1) can detect data errors in the transmitted signal.",
+    "question_ja": "リピータ（レイヤ1）は、伝送された信号に含まれるデータの誤りを検出できる。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "F",
+    "explanation_ja": "リピータは物理層（L1）の装置で、弱くなった信号を増幅・整形して中継するだけです。ビットの意味やフレーム構造を理解しないので、誤り検出（FCSのチェックなど）はできません。誤り検出はL2以上（スイッチやNICなど）の役割です。",
+    "note_ja": ""
+  },
+  {
+    "id": 76, "type": "truefalse", "category": "ネットワーク基礎",
+    "question_en": "In circuit switching, data is sent in discrete chunks (packets) through the network.",
+    "question_ja": "回線交換では、データは個別のかたまり（パケット）に分けてネットワーク内を送られる。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "F",
+    "explanation_ja": "回線交換は通信前に専用の回線（帯域）を確保し、連続したストリームとして送ります（例：昔の電話網）。データをパケットに分けて送るのはパケット交換です。",
+    "note_ja": ""
+  },
+  {
+    "id": 77, "type": "truefalse", "category": "ネットワーク基礎",
+    "question_en": "The latency to each router displayed by the traceroute command measures the \"one-way\" time it takes for a packet to travel from the source to that router.",
+    "question_ja": "tracerouteコマンドで表示される各ルータまでの遅延は、パケットが送信元からそのルータまで届く「片道」の時間を測ったものである。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "F",
+    "explanation_ja": "tracerouteはTTLを1ずつ増やしたパケットを送り、TTL切れで返ってくるICMP Time Exceededまでの時間を測ります。つまり表示されるのは往復時間（RTT）で、片道ではありません。",
+    "note_ja": ""
+  },
+  {
+    "id": 78, "type": "truefalse", "category": "アプリケーション層・ソケット",
+    "question_en": "In non-persistent HTTP, only one object can be sent per TCP connection.",
+    "question_ja": "非持続的HTTPでは、1つのTCP接続につき1つのオブジェクトしか送れない。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "非持続的HTTP（HTTP/1.0の既定）では、オブジェクト1つごとにTCP接続を張って閉じます。そのため1オブジェクトあたり約2RTT＋伝送時間がかかります。持続的HTTP（HTTP/1.1の既定）は1つの接続で複数オブジェクトを送れます。",
+    "note_ja": ""
+  },
+  {
+    "id": 79, "type": "truefalse", "category": "アプリケーション層・ソケット",
+    "question_en": "SMTP uses UDP for email delivery.",
+    "question_ja": "SMTPはメール配送にUDPを使う。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "F",
+    "explanation_ja": "SMTPはメールを確実に届ける必要があるため、TCP（ポート25）を使います。覚え方：メールは「信頼性第一」なのでTCP、ポートは25（ニッコリ送信）。",
+    "note_ja": ""
+  },
+  {
+    "id": 80, "type": "truefalse", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "Flow control prevents the receiver from being overloaded by data.",
+    "question_ja": "フロー制御は、受信側がデータであふれるのを防ぐ。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "フロー制御は受信側のバッファがあふれないよう送信速度を調整する仕組みです（TCPでは受信ウィンドウ rwnd で通知）。ネットワーク（ルータ）があふれないようにするのは輻輳制御で、対象が違います。",
+    "note_ja": ""
+  },
+  {
+    "id": 81, "type": "truefalse", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "In the Stop-and-Wait protocol, the sender cannot transmit the next frame until it receives an ACK for the current one.",
+    "question_ja": "Stop-and-Waitプロトコルでは、送信側は現在のフレームのACKを受け取るまで次のフレームを送信できない。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "Stop-and-Waitは名前のとおり「送って（Stop）待つ（Wait）」方式で、ACKを受け取ってから次のフレームを送ります。そのため伝搬遅延が大きいと効率が下がります。",
+    "note_ja": ""
+  },
+  {
+    "id": 82, "type": "truefalse", "category": "信頼性のあるデータ転送（SW/GBN/SR）",
+    "question_en": "Go-Back-N ARQ retransmits all unACKed packets after timeout.",
+    "question_ja": "Go-Back-N ARQは、タイムアウト後に未ACKのパケットをすべて再送する。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "GBNではタイムアウトすると、タイムアウトしたパケット以降で送信済み・未ACKのパケットをすべて再送します（Q26と同じ）。",
+    "note_ja": ""
+  },
+  {
+    "id": 83, "type": "truefalse", "category": "TCP",
+    "question_en": "TCP uses sequence numbers counted by bytes, not segments.",
+    "question_ja": "TCPのシーケンス番号はセグメント単位ではなく、バイト単位で数えられる。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "TCPはデータをバイトストリームとして扱い、シーケンス番号はセグメント先頭バイトのバイト番号です。例：シーケンス番号1000で500バイト送ると、次のセグメントは1500から始まります。",
+    "note_ja": ""
+  },
+  {
+    "id": 84, "type": "truefalse", "category": "TCP",
+    "question_en": "TCP supports full-duplex data transfer.",
+    "question_ja": "TCPは全二重のデータ転送をサポートする。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "TCPの1つの接続では、双方向に同時にデータを送れます（全二重）。そのためデータにACKを相乗りさせる（piggyback）こともできます。",
+    "note_ja": ""
+  },
+  {
+    "id": 85, "type": "truefalse", "category": "TCP",
+    "question_en": "TIME_WAIT is used to ensure all packets from the old connection are gone.",
+    "question_ja": "TIME_WAITは、古い接続のパケットがすべて消えたことを確実にするために使われる。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "能動的に切断した側は TIME_WAIT 状態で 2MSL（MSL＝セグメントの最大生存時間）待ちます。これにより、古い接続の遅れたパケットがネットワークから消え、同じポートの新しい接続に混入するのを防ぎます。",
+    "note_ja": "TIME_WAITにはもう1つ、最後のACKが失われた場合に相手から再送されるFINに再びACKを返せるようにする目的もあります。"
+  },
+  {
+    "id": 86, "type": "truefalse", "category": "IP・ネットワーク層",
+    "question_en": "ICMP is used for network diagnostics such as ping and traceroute.",
+    "question_ja": "ICMPはpingやtracerouteなどのネットワーク診断に使われる。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "pingは ICMP Echo Request / Echo Reply、tracerouteは ICMP Time Exceeded（TTL切れ）を利用します。ICMPはネットワーク層のエラー通知・診断用プロトコルです。",
+    "note_ja": ""
+  },
+  {
+    "id": 87, "type": "truefalse", "category": "IP・ネットワーク層",
+    "question_en": "DHCP allows hosts to obtain IP addresses dynamically from a server.",
+    "question_ja": "DHCPにより、ホストはサーバから動的にIPアドレスを取得できる。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "DHCPは Discover → Offer → Request → ACK（覚え方：DORA）の4ステップで、サーバからIPアドレスなどの設定を動的に借り受けます。",
+    "note_ja": ""
+  },
+  {
+    "id": 88, "type": "truefalse", "category": "IP・ネットワーク層",
+    "question_en": "Each network device has a unique MAC address assigned by manufacturer.",
+    "question_ja": "各ネットワーク機器は、製造元が割り当てた一意のMACアドレスを持つ。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "T",
+    "explanation_ja": "MACアドレス（48ビット）は、上位24ビットがIEEEから割り当てられた製造元ID（OUI）、下位24ビットが製造元が割り振る番号で、原則として世界で一意です。",
+    "note_ja": "実際にはソフトウェアでMACアドレスを変更したり、スマホのランダムMACのように意図的に変えたりできますが、授業の想定どおり T としています。"
+  },
+  {
+    "id": 89, "type": "truefalse", "category": "アプリケーション層・ソケット",
+    "question_en": "DNS uses TCP for all queries.",
+    "question_ja": "DNSはすべての問い合わせにTCPを使う。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "F",
+    "explanation_ja": "DNSの通常の問い合わせはUDP（ポート53）で行います。TCP（同じく53）は応答が大きい場合やゾーン転送のときに使います。「all」と言い切っているので誤りです。",
+    "note_ja": ""
+  },
+  {
+    "id": 90, "type": "truefalse", "category": "サブネット・CIDR",
+    "question_en": "CIDR is not used in the Internet backbone.",
+    "question_ja": "CIDRはインターネットのバックボーンでは使われていない。",
+    "options": [{"key": "T", "en": "True", "ja": "正しい"}, {"key": "F", "en": "False", "ja": "誤り"}],
+    "answer": "F",
+    "explanation_ja": "CIDRはインターネット全体（バックボーンのBGPルーティングを含む）で使われており、経路集約によってルーティング表の肥大化を抑えています。クラスフルなアドレッシングはすでに使われていません。",
+    "note_ja": ""
+  }
+]
